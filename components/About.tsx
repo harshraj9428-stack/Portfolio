@@ -92,16 +92,10 @@ export default function About() {
       id="about"
       className="relative overflow-hidden border-t border-white/5 bg-[#0b0b0b] px-4 py-20 md:px-16 md:py-32 lg:px-32"
     >
-      {/* Ambient background glow */}
-      <motion.div
+      {/* Ambient background glow (static to avoid continuous GPU blur re-rasterization) */}
+      <div
         aria-hidden
-        className="pointer-events-none absolute -top-32 left-1/2 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-cyan-500/10 blur-[120px]"
-        animate={
-          reduceMotion
-            ? undefined
-            : { opacity: [0.4, 0.7, 0.4], scale: [1, 1.08, 1] }
-        }
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute -top-32 left-1/2 h-[320px] w-[320px] md:h-[420px] md:w-[420px] -translate-x-1/2 rounded-full bg-cyan-500/10 blur-[80px] md:blur-[110px]"
       />
 
       <div className="relative z-10 mx-auto max-w-4xl">

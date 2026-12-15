@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
 
 interface Project {
   id: string;
@@ -90,30 +90,31 @@ const CYCLE_DURATION = 3000;
 
 export default function Projects() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInView(sectionRef, { margin: "-100px" });
 
   useEffect(() => {
+    if (!isInView) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % projectsData.length);
     }, CYCLE_DURATION);
 
     return () => clearInterval(timer);
-  }, [activeIndex]);
+  }, [isInView]);
 
   const handleSelect = (idx: number) => {
     setActiveIndex(idx);
   };
 
-  const cubicEase = [0.22, 1, 0.36, 1];
-
   return (
-    <section id="projects" className="min-h-screen bg-[#0b0b0b] py-16 md:py-32 px-4 md:px-16 lg:px-32 relative z-20 flex flex-col justify-center overflow-hidden">
+    <section ref={sectionRef} id="projects" className="min-h-screen bg-[#0b0b0b] py-16 md:py-32 px-4 md:px-16 lg:px-32 relative z-20 flex flex-col justify-center overflow-hidden">
       
-      {/* Background Soft Radial Glow mapped to active index */}
+      {/* Background Soft Radial Glow translated via GPU transform */}
       <div 
-        className="absolute inset-0 z-0 pointer-events-none transition-all duration-1000"
+        className="absolute left-1/2 top-0 w-[600px] h-[600px] rounded-full z-0 pointer-events-none transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]"
         style={{
-          background: `radial-gradient(circle 600px at 50% ${25 + activeIndex * 10}%, rgba(255,255,255,0.03), transparent 60%)`,
-          transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)"
+          background: "radial-gradient(circle, rgba(255,255,255,0.03), transparent 65%)",
+          transform: `translate3d(-50%, ${activeIndex * 48}px, 0)`
         }}
       />
 

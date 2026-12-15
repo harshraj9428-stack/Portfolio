@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { useScroll, useTransform, motion, cubicBezier } from "framer-motion";
+import { useScroll, useTransform, motion } from "framer-motion";
 
 export default function Overlay() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -11,31 +11,25 @@ export default function Overlay() {
     offset: ["start start", "end end"],
   });
 
-  const easing = cubicBezier(0.22, 1, 0.36, 1);
-
   // Section 1: Hero (0% - 15%)
   const o1 = useTransform(scrollYProgress, [0, 0.1, 0.2, 1], [1, 1, 0, 0]);
   const y1 = useTransform(scrollYProgress, [0, 0.2, 1], [0, -50, -50]);
   const s1 = useTransform(scrollYProgress, [0, 0.2, 1], [1, 1.05, 1.05]);
-  const b1 = useTransform(scrollYProgress, [0, 0.1, 0.2, 1], ["blur(0px)", "blur(0px)", "blur(12px)", "blur(12px)"]);
 
   // Section 2: Education (25% - 40%)
   const o2 = useTransform(scrollYProgress, [0, 0.15, 0.25, 0.4, 0.5, 1], [0, 0, 1, 1, 0, 0]);
   const y2 = useTransform(scrollYProgress, [0, 0.15, 0.5, 1], [50, 50, -50, -50]);
-  const b2 = useTransform(scrollYProgress, [0, 0.15, 0.25, 0.4, 0.5, 1], ["blur(12px)", "blur(12px)", "blur(0px)", "blur(0px)", "blur(12px)", "blur(12px)"]);
 
   // Section 3: Specialization (55% - 70%)
   const o3 = useTransform(scrollYProgress, [0, 0.45, 0.55, 0.7, 0.8, 1], [0, 0, 1, 1, 0, 0]);
   const y3 = useTransform(scrollYProgress, [0, 0.45, 0.8, 1], [50, 50, -50, -50]);
-  const b3 = useTransform(scrollYProgress, [0, 0.45, 0.55, 0.7, 0.8, 1], ["blur(12px)", "blur(12px)", "blur(0px)", "blur(0px)", "blur(12px)", "blur(12px)"]);
 
   // Section 4: Tagline (80% - 92%)
   const o4 = useTransform(scrollYProgress, [0, 0.72, 0.80, 0.86, 0.92, 1], [0, 0, 1, 1, 0, 0]);
   const y4 = useTransform(scrollYProgress, [0, 0.72, 0.80, 0.86, 0.92, 1], [50, 50, 0, 0, -50, -50]);
-  const b4 = useTransform(scrollYProgress, [0, 0.72, 0.80, 0.86, 0.92, 1], ["blur(12px)", "blur(12px)", "blur(0px)", "blur(0px)", "blur(12px)", "blur(12px)"]);
 
   return (
-    <div ref={containerRef} className="absolute top-0 left-0 w-full h-[800vh] pointer-events-none z-10">
+    <div ref={containerRef} className="absolute top-0 left-0 w-full h-[550vh] md:h-[800vh] pointer-events-none z-10">
       <div className="sticky top-0 h-[100dvh] w-full pointer-events-auto overflow-hidden">
         
         {/* Sidebar Social Icons: top-right on mobile, left edge on desktop */}
@@ -57,7 +51,7 @@ export default function Overlay() {
 
         {/* Section 1 (Hero): Bottom-Left */}
         <motion.div
-          style={{ opacity: o1, y: y1, scale: s1, filter: b1 }}
+          style={{ opacity: o1, y: y1, scale: s1 }}
           className="absolute inset-0 flex flex-col items-start justify-end pl-5 pr-5 md:pl-32 pb-20 md:pb-24 lg:pb-28 pointer-events-none w-full z-20"
         >
           <div className="flex flex-col items-start drop-shadow-2xl max-w-[calc(100vw-40px)] md:max-w-none">
@@ -93,10 +87,10 @@ export default function Overlay() {
 
         {/* Section 2 (Education): Left aligned */}
         <motion.div
-          style={{ opacity: o2, y: y2, filter: b2 }}
+          style={{ opacity: o2, y: y2 }}
           className="absolute inset-0 flex items-center justify-start p-4 md:p-16 lg:p-32 pointer-events-none w-full"
         >
-          <div className="w-full max-w-[calc(100vw-32px)] md:max-w-2xl lg:max-w-3xl bg-black/60 backdrop-blur-md border border-white/5 rounded-2xl md:rounded-3xl p-6 md:p-12 lg:p-16 shadow-2xl flex flex-col items-start text-left">
+          <div className="w-full max-w-[calc(100vw-32px)] md:max-w-2xl lg:max-w-3xl bg-black/75 md:bg-black/65 border border-white/10 rounded-2xl md:rounded-3xl p-6 md:p-12 lg:p-16 shadow-2xl flex flex-col items-start text-left">
             <h2 className="text-2xl md:text-5xl font-light tracking-tight leading-tight text-white drop-shadow-md">
               Computer Science <span className="text-cyan-400">&</span> Data Analytics
             </h2>
@@ -109,10 +103,10 @@ export default function Overlay() {
 
         {/* Section 3 (Specialization): Framed panel on the right */}
         <motion.div
-          style={{ opacity: o3, y: y3, filter: b3 }}
+          style={{ opacity: o3, y: y3 }}
           className="absolute inset-0 flex items-center justify-end p-4 md:p-16 lg:p-32 pointer-events-none w-full"
         >
-          <div className="w-full max-w-[calc(100vw-32px)] md:max-w-2xl lg:max-w-3xl bg-black/60 backdrop-blur-md border border-white/5 rounded-2xl md:rounded-3xl p-6 md:p-12 lg:p-16 shadow-2xl flex flex-col items-end text-right">
+          <div className="w-full max-w-[calc(100vw-32px)] md:max-w-2xl lg:max-w-3xl bg-black/75 md:bg-black/65 border border-white/10 rounded-2xl md:rounded-3xl p-6 md:p-12 lg:p-16 shadow-2xl flex flex-col items-end text-right">
             <h2 className="text-xl md:text-4xl lg:text-[42px] font-light tracking-tight leading-snug text-white">
               Focused on building <span className="text-cyan-400 font-medium">AI-powered applications</span>,
               automation systems, and intelligent full-stack products
@@ -124,10 +118,10 @@ export default function Overlay() {
 
         {/* Section 4 (Tagline): Center aligned */}
         <motion.div
-          style={{ opacity: o4, y: y4, filter: b4 }}
+          style={{ opacity: o4, y: y4 }}
           className="absolute inset-0 flex items-center justify-center p-4 md:p-16 lg:p-32 pointer-events-none w-full"
         >
-          <div className="w-full max-w-[calc(100vw-32px)] md:max-w-2xl lg:max-w-4xl bg-black/60 backdrop-blur-md border border-white/5 rounded-2xl md:rounded-3xl p-6 md:p-12 lg:p-16 shadow-2xl flex flex-col items-center text-center">
+          <div className="w-full max-w-[calc(100vw-32px)] md:max-w-2xl lg:max-w-4xl bg-black/75 md:bg-black/65 border border-white/10 rounded-2xl md:rounded-3xl p-6 md:p-12 lg:p-16 shadow-2xl flex flex-col items-center text-center">
             <h2 className="text-2xl md:text-5xl font-light tracking-tight leading-snug text-white drop-shadow-md">
               Designing intelligent systems <span className="italic text-cyan-400"> &</span> AI-driven digital experiences.
             </h2>
