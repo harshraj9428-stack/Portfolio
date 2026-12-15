@@ -3,7 +3,20 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 
-const projectsData = [
+interface Project {
+  id: string;
+  title: string;
+  description: string;
+  tags: string[];
+  status: string;
+  links?: {
+    live?: string;
+    github?: string;
+    linkedin?: string;
+  };
+}
+
+const projectsData: Project[] = [
   {
     id: "01",
     title: "Gem_Astro",
@@ -50,6 +63,26 @@ const projectsData = [
       live: "https://emi-calculator-harsh.vercel.app/",
       linkedin: "https://www.linkedin.com/posts/harsh-raj-861213338_webdevelopment-frontenddevelopment-reactjs-activity-7427953977373294594-5utM?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFS_wgkBfG5G1Wezqa7T_G8_U0CF1n1Hoa4"
     }
+  },
+  {
+    id: "06",
+    title: "ArrowDrift — Arrow Escape Puzzle Game",
+    description: "Offline Android arrow-escape puzzle game featuring 3,000+ deterministic levels, handcrafted shaped silhouettes, and synthesized PCM audio.",
+    tags: ["Kotlin", "Jetpack Compose", "Android", "PCM Audio"],
+    status: "Live",
+    links: {
+      live: "https://puzzlehub-games.vercel.app/"
+    }
+  },
+  {
+    id: "07",
+    title: "Speak Flow — System-Wide Voice Dictation",
+    description: "System-wide Android voice-to-text floating capsule that types clean, filler-free dictation directly into any app without replacing your keyboard.",
+    tags: ["Kotlin", "Jetpack Compose", "Whisper", "Accessibility"],
+    status: "Live",
+    links: {
+      live: "https://speakflowwebsite.vercel.app/"
+    }
   }
 ];
 
@@ -79,7 +112,7 @@ export default function Projects() {
       <div 
         className="absolute inset-0 z-0 pointer-events-none transition-all duration-1000"
         style={{
-          background: `radial-gradient(circle 600px at 50% ${25 + activeIndex * 15}%, rgba(255,255,255,0.03), transparent 60%)`,
+          background: `radial-gradient(circle 600px at 50% ${25 + activeIndex * 10}%, rgba(255,255,255,0.03), transparent 60%)`,
           transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)"
         }}
       />
